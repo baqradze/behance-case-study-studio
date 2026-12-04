@@ -1,0 +1,21 @@
+{
+  "name": "behance-case-study-studio",
+  "displayName": "Behance Case Study Studio",
+  "version": "1.0.0",
+  "description": "Audit, design, and build agency-grade Behance Case Studies (808x632 + 1400px slices), Dribbble shots, and 16:9 Pitch Decks as interactive HTML studios with Click/Drop Figma swapping and 2x Retina ZIP export.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Bacha Bakradze",
+    "url": "https://github.com/baqradze"
+  },
+  "homepage": "https://github.com/baqradze/behance-case-study-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/baqradze/behance-case-study-studio"
+  },
+  "suggestedPrompts": [
+    "Audit my attached UX case study screenshots and rebuild them as a 1400px Behance Case Study",
+    "Turn these Figma UI screens into an interactive Behance Case Study with 2800px Retina ZIP export",
+    "Help me create a new SaaS case study from scratch — interview me step by step"
+  ]
+}

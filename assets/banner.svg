@@ -1,0 +1,71 @@
+<svg width="1280" height="420" viewBox="0 0 1280 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="76%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#232329"/>
+      <stop offset="60%" stop-color="#0D0D10"/>
+      <stop offset="100%" stop-color="#070708"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="420" rx="24" fill="url(#bgGlow)"/>
+  <rect x="1" y="1" width="1278" height="418" rx="23" stroke="#27272A" stroke-width="2"/>
+
+  <!-- Left Headline Column -->
+  <rect x="64" y="56" width="224" height="30" rx="15" fill="#18181B" stroke="#3F3F46"/>
+  <text x="82" y="76" fill="#E4E4E7" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">OPEN-SOURCE AGENT SKILL · v1.0</text>
+
+  <text x="64" y="152" fill="#FFFFFF" font-family="Georgia, serif" font-size="56" font-weight="600">Behance Case Study</text>
+  <text x="64" y="212" fill="#FFFFFF" font-family="Georgia, serif" font-size="56" font-weight="600">Studio</text>
+
+  <text x="64" y="258" fill="#A1A1AA" font-family="system-ui, -apple-system, sans-serif" font-size="17">Audit weak portfolios or generate zero-to-one UX/UI, SaaS, Branding &amp; Design System</text>
+  <text x="64" y="284" fill="#A1A1AA" font-family="system-ui, -apple-system, sans-serif" font-size="17">presentations as interactive HTML studios with 2800px Retina .ZIP export.</text>
+
+  <!-- Feature Pills -->
+  <rect x="64" y="322" width="152" height="36" rx="18" fill="#FFFFFF"/>
+  <text x="86" y="345" fill="#09090B" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">1400px → 2800px</text>
+
+  <rect x="228" y="322" width="168" height="36" rx="18" fill="#18181B" stroke="#3F3F46"/>
+  <text x="249" y="345" fill="#E4E4E7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Click/Drop Figma</text>
+
+  <rect x="408" y="322" width="158" height="36" rx="18" fill="#18181B" stroke="#3F3F46"/>
+  <text x="429" y="345" fill="#E4E4E7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Inline Copy Edit</text>
+
+  <rect x="578" y="322" width="160" height="36" rx="18" fill="#18181B" stroke="#3F3F46"/>
+  <text x="600" y="345" fill="#E4E4E7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">IndexedDB Save</text>
+
+  <!-- Right Visual Stack Diagram -->
+  <g transform="translate(830, 48)">
+    <!-- 808x632 Cover Preview -->
+    <rect x="0" y="0" width="162" height="126" rx="12" fill="#141418" stroke="#52525B" stroke-width="1.5"/>
+    <rect x="14" y="14" width="134" height="98" rx="6" stroke="#3F3F46" stroke-dasharray="4 4"/>
+    <text x="24" y="42" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="10" font-weight="700">00-COVER.PNG</text>
+    <text x="24" y="66" fill="#FFFFFF" font-family="Georgia, serif" font-size="22" font-weight="600">808 × 632</text>
+    <text x="24" y="86" fill="#71717A" font-family="system-ui, sans-serif" font-size="10">Safe 4:3 Crop Margin</text>
+
+    <!-- Seamless 1400px Slices Stack -->
+    <rect x="184" y="0" width="204" height="324" rx="14" fill="#FFFFFF"/>
+    <rect x="184" y="0" width="204" height="84" rx="14" fill="#09090B" stroke="#3F3F46"/>
+    <text x="202" y="32" fill="#71717A" font-family="system-ui, sans-serif" font-size="10" font-weight="700">SLICE 01 · HERO</text>
+    <text x="202" y="56" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" font-weight="600">1400px Seamless</text>
+
+    <rect x="198" y="98" width="176" height="62" rx="8" fill="#F4F4F2"/>
+    <text x="210" y="122" fill="#09090B" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SLICE 02–04 · UX &amp; IA</text>
+    <text x="210" y="142" fill="#52525B" font-family="system-ui, sans-serif" font-size="10">Bento + Inline SVG Flows</text>
+
+    <rect x="198" y="170" width="176" height="68" rx="8" fill="#09090B"/>
+    <text x="210" y="194" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SLICE 05 · TOKENS</text>
+    <text x="210" y="214" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="10">↑ Upload UI &amp; Icons</text>
+
+    <rect x="198" y="248" width="176" height="62" rx="8" fill="#F4F4F2"/>
+    <text x="210" y="272" fill="#09090B" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SLICE 06–08 · FLOWS</text>
+    <text x="210" y="292" fill="#52525B" font-family="system-ui, sans-serif" font-size="10">2× Retina .ZIP Bundle</text>
+
+    <!-- Dribbble + Deck Card -->
+    <rect x="0" y="144" width="162" height="84" rx="12" fill="#141418" stroke="#3F3F46"/>
+    <text x="18" y="174" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="10" font-weight="700">DRIBBBLE SERIES</text>
+    <text x="18" y="200" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">1600 × 1200</text>
+
+    <rect x="0" y="242" width="162" height="82" rx="12" fill="#141418" stroke="#3F3F46"/>
+    <text x="18" y="272" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="10" font-weight="700">PITCH / DECK</text>
+    <text x="18" y="298" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">1920 × 1080</text>
+  </g>
+</svg>
