@@ -156,18 +156,103 @@
     slot.appendChild(pill);
   }
 
-  function injectImageIntoSlot(slot, file) {
+  function readFileAsDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function (e) { resolve(e.target.result); };
+      reader.onerror = function () { reject(reader.error || new Error('Failed to read image file')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function loadImageFromFile(file) {
+    return new Promise(function (resolve, reject) {
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(objectUrl);
+        resolve(img);
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Failed to decode image'));
+      };
+      img.src = objectUrl;
+    });
+  }
+
+  async function resizeImageForSlot(slot, file, fit) {
+    // Keep vector SVGs untouched so they stay crisp and lightweight
+    if (file.type === 'image/svg+xml') {
+      return readFileAsDataUrl(file);
+    }
+
+    const rect = slot.getBoundingClientRect();
+    const slotW = slot.clientWidth || slot.offsetWidth || Math.round(rect.width) || 1400;
+    const slotH = slot.clientHeight || slot.offsetHeight || Math.round(rect.height) || 900;
+    const targetW = Math.max(1, Math.round(slotW * 2));
+    const targetH = Math.max(1, Math.round(slotH * 2));
+
+    let img;
+    try {
+      img = await loadImageFromFile(file);
+    } catch (_) {
+      return readFileAsDataUrl(file);
+    }
+
+    const imgW = img.naturalWidth || img.width;
+    const imgH = img.naturalHeight || img.height;
+    if (!imgW || !imgH) {
+      return readFileAsDataUrl(file);
+    }
+
+    const scale = fit === 'contain'
+      ? Math.min(1, targetW / imgW, targetH / imgH)
+      : Math.min(1, Math.max(targetW / imgW, targetH / imgH));
+
+    // Do not upscale or re-encode images already within 2x slot dimensions
+    if (scale >= 1) {
+      return readFileAsDataUrl(file);
+    }
+
+    const outW = Math.max(1, Math.round(imgW * scale));
+    const outH = Math.max(1, Math.round(imgH * scale));
+
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return readFileAsDataUrl(file);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, outW, outH);
+
+      if (file.type === 'image/jpeg') {
+        return canvas.toDataURL('image/jpeg', 0.9);
+      }
+      if (file.type === 'image/webp') {
+        return canvas.toDataURL('image/webp', 0.92);
+      }
+      return canvas.toDataURL('image/png');
+    } catch (_) {
+      return readFileAsDataUrl(file);
+    }
+  }
+
+  async function injectImageIntoSlot(slot, file) {
     if (!slot || !file || !file.type.startsWith('image/')) return;
     const slotId = slot.getAttribute('data-mockup-slot') || 'asset';
-    const reader = new FileReader();
-    reader.onload = function (e) {
-      const dataUrl = e.target.result;
-      const fit = slot.getAttribute('data-mockup-fit') || 'cover';
+    const fit = slot.getAttribute('data-mockup-fit') || 'cover';
+    setStatus('Optimizing image for ' + slotId + '...');
+    try {
+      const dataUrl = await resizeImageForSlot(slot, file, fit);
       renderSlotImage(slot, dataUrl, fit);
-      saveRecord('slot::' + slotId, { dataUrl: dataUrl, fit: fit });
+      await saveRecord('slot::' + slotId, { dataUrl: dataUrl, fit: fit });
       setStatus('Saved & updated: ' + slotId);
-    };
-    reader.readAsDataURL(file);
+    } catch (err) {
+      setStatus('Upload failed: ' + (err && err.message ? err.message : 'Unable to read image'));
+    }
   }
 
   document.querySelectorAll('[data-mockup-slot]').forEach(function (slot) {

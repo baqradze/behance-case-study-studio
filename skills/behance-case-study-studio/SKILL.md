@@ -75,7 +75,7 @@ Every generated `.html` file must integrate the studio architecture from [studio
    - Wire `#btn-toggle-text-edit` so users can click any headline, metric, annotation, or paragraph directly in Chrome to refine wording before PNG export.
 
 3. **IndexedDB Auto-Save & Draft Recovery**
-   - Persist all uploaded high-res Figma images, `contain`/`cover` modes, and inline text edits automatically in `IndexedDB` under a unique `STORAGE_KEY` per project, with a `"Reset Saved Edits"` button in the floating bar.
+   - Persist all uploaded Figma images (automatically downscaled to `2×` slot dimensions before saving), `contain`/`cover` modes, and inline text edits automatically in `IndexedDB` under a unique `STORAGE_KEY` per project, with a `"Reset Saved Edits"` button in the floating bar.
 
 4. **Zero-Chrome `2×` Retina PNG & `.ZIP` Exporter (`html-to-image` + `JSZip`)**
    - Load `html-to-image` (`1.11.11`) and `JSZip` (`3.10.1`) via CDN, and **always add `crossorigin="anonymous"`** to every Google Fonts `<link rel="stylesheet">` tag so `file://` exports can read and inline WOFF2 webfonts cleanly.
