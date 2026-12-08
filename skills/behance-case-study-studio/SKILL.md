@@ -73,6 +73,7 @@ Every generated `.html` file must integrate the studio architecture from [studio
 
 2. **Inline Browser Copy Editing (`Toggle Text Edit`)**
    - Wire `#btn-toggle-text-edit` so users can click any headline, metric, annotation, or paragraph directly in Chrome to refine wording before PNG export.
+   - Assign stable, semantic `data-edit-id="<section>-<role>"` attributes (e.g., `data-edit-id="cover-title"`, `data-edit-id="slice-02-problem-body"`) to editable headlines, callouts, and copy blocks so saved `IndexedDB` edits stay bound to the right text if slices are reordered or regenerated.
 
 3. **IndexedDB Auto-Save & Draft Recovery**
    - Persist all uploaded Figma images (automatically downscaled to `2×` slot dimensions before saving), `contain`/`cover` modes, and inline text edits automatically in `IndexedDB` under a unique `STORAGE_KEY` per project, with a `"Reset Saved Edits"` button in the floating bar.

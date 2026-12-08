@@ -12,6 +12,7 @@
  * - #exporter-status        : Live status readout in floating toolbar
  * - [data-mockup-slot="id"] : Swappable UI screen (default cover) or specimen slot (data-mockup-fit="contain")
  * - [data-trigger-slot="id"]: Optional header button ("↑ Upload Primitives / Icons") triggering a slot
+ * - [data-edit-id="id"]     : Stable ID for inline-editable text nodes (auto-derived per section+content if omitted)
  * - [data-export-target="slice-id"][data-export-name="01-hero.png"]: Per-slice Retina PNG export button
  */
 (function () {
@@ -304,16 +305,44 @@
   /* -----------------------------------------------------------------------
      3. Inline Browser Copy Editing (ContentEditable + Auto-Save)
      ----------------------------------------------------------------------- */
-  const editableSelectors = '#behance-cover h1, #behance-cover h2, #behance-cover p, .behance-slice h1, .behance-slice h2, .behance-slice h3, .behance-slice p, .behance-slice blockquote, .behance-slice li, .dribbble-shot h1, .dribbble-shot h2, .dribbble-shot p, .deck-slide h1, .deck-slide h2, .deck-slide h3, .deck-slide p';
+  const editableSelectors = '[data-edit-id], #behance-cover h1, #behance-cover h2, #behance-cover p, .behance-slice h1, .behance-slice h2, .behance-slice h3, .behance-slice p, .behance-slice blockquote, .behance-slice li, .dribbble-shot h1, .dribbble-shot h2, .dribbble-shot p, .deck-slide h1, .deck-slide h2, .deck-slide h3, .deck-slide p';
   const editableNodes = Array.prototype.slice.call(document.querySelectorAll(editableSelectors)).filter(function (el) {
     return !el.closest('[data-mockup-slot]');
   });
 
-  editableNodes.forEach(function (node, idx) {
-    node.setAttribute('data-edit-idx', String(idx));
+  function hashText(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+
+  function deriveStableEditId(node, usedIds) {
+    const explicit = (node.getAttribute('data-edit-id') || '').trim();
+    if (explicit && !usedIds[explicit]) {
+      return explicit;
+    }
+    const section = node.closest('#behance-cover, .behance-slice, .dribbble-shot, .deck-slide');
+    const sectionId = (section && section.id) ? section.id : 'page';
+    const tag = node.tagName.toLowerCase();
+    const normalizedText = (node.textContent || '').replace(/\s+/g, ' ').trim();
+    const base = explicit || (sectionId + '-' + tag + '-' + hashText(normalizedText));
+    if (!usedIds[base]) return base;
+    let suffix = 2;
+    while (usedIds[base + '-' + suffix]) suffix++;
+    return base + '-' + suffix;
+  }
+
+  const editableById = Object.create(null);
+  editableNodes.forEach(function (node) {
+    const editId = deriveStableEditId(node, editableById);
+    editableById[editId] = node;
+    node.setAttribute('data-edit-id', editId);
     node.addEventListener('blur', function () {
       if (textEditMode) {
-        saveRecord('text::' + idx, node.innerHTML);
+        saveRecord('text::' + editId, node.innerHTML);
         setStatus('Auto-saved text edit');
       }
     });
@@ -368,8 +397,8 @@
           restoredCount++;
         }
       } else if (key.indexOf('text::') === 0) {
-        const idx = key.slice(6);
-        const node = document.querySelector('[data-edit-idx="' + idx + '"]');
+        const editId = key.slice(6);
+        const node = editableById[editId];
         if (node && typeof records[key] === 'string') {
           node.innerHTML = records[key];
           restoredCount++;
