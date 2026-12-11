@@ -40,7 +40,7 @@ Most portfolio AI skills stop halfway: **review skills** only give text feedback
 | :--- | :--- | :--- |
 | **A. Audit & Rebuild** | Screenshots/PDF of an existing weak case study | Runs a brutal Behance Juror critique, fixes broken HEX swatches / `Lorem ipsum` / unannotated screen dumps, writes Behance SEO metadata, and rebuilds the entire visual presentation. |
 | **B. Raw Screens → Story** | Raw Figma UI exports (`PNG`/`JPG`) | Extracts brand colors, typography & product flows; asks 2–3 smart questions for missing context; generates missing IA flows, wireframes, and design system boards. |
-| **C. Codebase → Case Study** | An existing Web/Mobile repo or live URL | Reads CSS variables, Tailwind config, routes, and UI components directly from code to construct an accurate product case study automatically. |
+| **C. Codebase → Case Study** | An existing local Web/Mobile repo | Reads CSS variables, Tailwind config, routes, and UI components directly from code to construct an accurate product case study automatically. |
 | **D. Idea / Brief → Zero-to-One** | A short prompt or `/grill-me` interview | Interviews you step-by-step, designs bespoke product UI screens in HTML/CSS/SVG, and wraps them in a full case study or pitch deck. |
 
 ---

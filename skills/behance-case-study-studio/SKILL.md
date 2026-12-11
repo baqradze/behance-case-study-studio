@@ -14,8 +14,8 @@ Act simultaneously as an **Executive Design Director (Behance Curated Gallery Ju
 
 Classify the user's starting point into one of **4 adaptive modes**:
 
-1. **Mode A — Audit & Rebuild (Existing Case Study Screenshots / PDF / Link)**
-   - Inspect every uploaded image or page thoroughly.
+1. **Mode A — Audit & Rebuild (Existing Case Study Screenshots / PDF / Exported HTML)**
+   - Inspect every uploaded image, PDF page, or local HTML export thoroughly.
    - Read [audit-and-copywriting-playbook.md](./references/audit-and-copywriting-playbook.md) to run a brutal juror audit: catch placeholder text (`Lorem ipsum`), Figma transparency checkerboards, broken HEX/contrast labels, truncated copy, unannotated screen dumps, and weak bootcamp deliverables.
    - Output **Part 1 (Visual Audit, Copy Upgrade Table & Behance SEO Metadata)** in chat *before* or alongside starting the HTML build.
 
@@ -23,7 +23,7 @@ Classify the user's starting point into one of **4 adaptive modes**:
    - Extract real brand colors, typography, domain vocabulary, and user flows directly from the uploaded UI screens.
    - Reconstruct the missing narrative layers (problem framing, persona/IA diagram, low-fi structural wireframe evolution, design system specimen with tokens/primitives/icons, and UX decision callout pins).
 
-3. **Mode C — Codebase / Live App → Case Study (Workspace Project or URL)**
+3. **Mode C — Codebase → Case Study (Local Workspace Project)**
    - Explore the codebase first (`package.json`, CSS variables, Tailwind config, routes, components, icons) to extract real tokens, architecture, and product flows automatically—never ask the user questions the repo already answers.
 
 4. **Mode D — Idea / Brief → Zero-to-One Concept Case Study (Starting from Scratch)**
